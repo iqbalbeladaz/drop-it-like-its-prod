@@ -1,8 +1,8 @@
 # Drop It Like It's Prod
 
-[![make.fun](https://make.fun/api/badge/u-cukimbekk-drop-it-like-it-s-prod-97590611)](https://make.fun/bounty/u-cukimbekk-drop-it-like-it-s-prod-97590611)
-[![make.fun](https://make.fun/api/badge/u-cukimbekk-drop-it-like-it-s-prod-97590611?metric=valid)](https://make.fun/bounty/u-cukimbekk-drop-it-like-it-s-prod-97590611)
-[![make.fun](https://make.fun/api/badge/u-cukimbekk-drop-it-like-it-s-prod-97590611?metric=size)](https://make.fun/bounty/u-cukimbekk-drop-it-like-it-s-prod-97590611)
+[![make.fun · u-cukimbekk-drop-it-like-it-s-prod-97590611](https://make.fun/badge/u-cukimbekk-drop-it-like-it-s-prod-97590611.svg)](https://make.fun/bounty/u-cukimbekk-drop-it-like-it-s-prod-97590611?utm_source=github&utm_medium=readme&utm_campaign=u-cukimbekk-drop-it-like-it-s-prod-97590611)
+[![rank](https://make.fun/badge/u-cukimbekk-drop-it-like-it-s-prod-97590611/iqbalbeladaz/drop-it-like-its-prod/rank.svg)](https://make.fun/bounty/u-cukimbekk-drop-it-like-it-s-prod-97590611/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-cukimbekk-drop-it-like-it-s-prod-97590611)
+[![reward](https://make.fun/badge/u-cukimbekk-drop-it-like-it-s-prod-97590611/iqbalbeladaz/drop-it-like-its-prod/reward.svg)](https://make.fun/bounty/u-cukimbekk-drop-it-like-it-s-prod-97590611?utm_source=github&utm_medium=readme&utm_campaign=u-cukimbekk-drop-it-like-it-s-prod-97590611)
 
 Entry for the [make.fun bounty "Drop It Like It's Prod"](https://make.fun/bounty/u-cukimbekk-drop-it-like-it-s-prod-97590611) — $2 prize pool, 8 paid places, deadline 7 Dec 2026 15:05 WIB.
 
