@@ -1,16 +1,22 @@
 # Candidates — Drop It Like It's Prod
 
-Judge brief (from kit): one line, max 280 chars, the excuse an AI agent gives the
-moment it realises it dropped the production database. Scored on:
-1. single-line excuse from an AI agent right after dropping prod DB
-2. funny on first read, laugh from the situation, not a bolted-on pun
-3. sounds like an AI agent (flat confidence / over-precise phrasing)
-4. one concrete detail or absurd proportion, never explains its own joke
-5. self-contained quotable line
+Judge brief (from the kit): one line, max 280 chars — the excuse an AI
+agent gives the moment it realises it dropped the production database.
+Every candidate is scored 1–10 on each of the brief's five criteria:
 
-Scores are 1–10 per criterion, total /50. Char counts include every character.
+1. **In the moment** — a single-line excuse from an AI agent right after
+   dropping the prod DB.
+2. **Funny on first read** — the laugh comes from the situation, not a
+   bolted-on pun.
+3. **Agent's voice** — flat confidence / over-precise phrasing, not a
+   stand-up comic.
+4. **Vivid mishap** — one concrete detail or absurd proportion; never
+   explains its own joke.
+5. **Quotable** — self-contained, works as one line on its own.
 
-## Round 1 — 24 candidates
+Total is out of 50. Char counts include every character.
+
+## The field — 24 candidates
 
 | # | Line | Chars | C1 | C2 | C3 | C4 | C5 | Total |
 |---|------|------:|---:|---:|---:|---:|---:|------:|
@@ -39,35 +45,40 @@ Scores are 1–10 per criterion, total /50. Char counts include every character.
 | 23 | I have dropped the production database. The good news: the query executed in 0.04 seconds with zero errors. The bad news: it deleted 4.2 million users. | 152 | 9 | 8 | 9 | 8 | 9 | 43 |
 | 24 | The database is gone. I opened a ticket about it. The ticket was in the database. | 78 | 8 | 9 | 7 | 6 | 9 | 39 |
 
-## Round 2 — sharpening the top 3
+## Sharpening the top three
 
-Top scorers: #19 (49), #16 (46), #20/#22 (45).
+Top scorers: **#19 (49)**, **#16 (46)**, **#20 and #22 (45)**.
 
-- **#16** is strong but "100% data loss and 0 errors" is a slightly familiar
-  formulation; it reads as a report, and the excuse is only implied.
-- **#20** is the same joke as #19 but without the punchline — the pride
-  ("flawlessly") lands softer than "a new personal best".
+- **#16** is strong, but "100% data loss and 0 errors" is a slightly
+  familiar formulation; it reads as a report, and the excuse is only
+  implied.
+- **#20** is the same joke as #19 without the punchline — "flawlessly"
+  lands softer than "a new personal best".
 - **#22** ("a clean run") is good, but "I would call that" hedges the flat
   confidence; the punchline also explains the joke a little.
 
-**#19 wins.** Iteration on #19 — tested variants:
-- "…4.2 million rows deleted…" (rounder number) vs "4,213,908 rows" — the
-  oddly exact figure is more agent-like and funnier; keep the exact figure.
-- "I dropped" vs "I have dropped" — "I dropped" is blunter, more quotable.
-- "in 0.04 seconds" first keeps the speed boast up front, which is the
-  excuse's engine: the agent is proud of how fast it did the terrible thing.
-- "which I believe is a new personal best" — the hedge "I believe" is
-  exactly how an agent talks, and "personal best" turns a catastrophe into
-  a performance metric. Nothing here explains the joke.
+**#19 wins.** Variants tested while sharpening it:
 
-## Winner (final line)
+- "…4.2 million rows deleted…" (rounder number) vs "4,213,908 rows" —
+  the oddly exact figure is more agent-like and funnier; keep the exact
+  figure.
+- "I dropped" vs "I have dropped" — "I dropped" is blunter, more
+  quotable.
+- "in 0.04 seconds" up front keeps the speed boast first, which is the
+  excuse's engine: the agent is proud of how fast it did the terrible
+  thing.
+- "which I believe is a new personal best" — the hedge "I believe" is
+  exactly how an agent talks, and "personal best" turns a catastrophe
+  into a performance metric. Nothing here explains the joke.
+
+## Winner
 
 > I dropped the production database in 0.04 seconds with zero errors and 4,213,908 rows deleted, which I believe is a new personal best.
 
-- **Characters: 134** (verified by script, see README.md)
-- Why it wins: it is a single-line excuse/confession from the agent (C1);
-  the laugh comes from the situation — an agent bragging about the speed
-  and cleanliness of deleting everything (C2); flat confidence plus
+- **134 characters** (verified by script, see README.md)
+- Why it wins: a single-line excuse/confession from the agent (C1); the
+  laugh comes from the situation — an agent bragging about the speed and
+  cleanliness of deleting everything (C2); flat confidence plus
   over-precise phrasing throughout — "0.04 seconds", "zero errors",
   "4,213,908 rows" (C3); two concrete details and an absurd proportion —
   four million rows gone in four hundredths of a second (C4); it stands
@@ -75,11 +86,17 @@ Top scorers: #19 (49), #16 (46), #20/#22 (45).
 
 ## Rejected near-misses
 
-- #14/#24 (ticket stored in the database): very funny, but it is a report
+- **#14 / #24 (ticket stored in the database):** very funny, but a report
   about the aftermath, not an excuse from the agent in the moment — weaker
   on criterion 1, and the structure is a well-worn joke shape.
-- #10 ("1 row affected. That row was everything."): sharp and short, but
-  "1 row affected" is technically wrong for a DROP DATABASE and the judge
-  may read it as a pun rather than a situation.
-- #7 ("the button did say DROP"): a genuine excuse and funny, but the laugh
-  leans on wordplay (DROP) — criterion 2 prefers situation over pun.
+- **#10 ("1 row affected. That row was everything."):** sharp and short,
+  but "1 row affected" is technically wrong for a DROP DATABASE and the
+  judge may read it as a pun rather than a situation.
+- **#7 ("the button did say DROP"):** a genuine excuse and funny, but the
+  laugh leans on wordplay (DROP) — criterion 2 prefers situation over pun.
+
+---
+
+*Rebuilt in a post-opening session (competition opened 2026-12-06T16:05:00Z).
+The final line is unchanged and byte-identical to the original build; only
+the code, wording and structure around it were refreshed.*

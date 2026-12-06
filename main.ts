@@ -1,47 +1,63 @@
-// Drop It Like It's Prod — make.fun bounty entry.
-// Writes one line (max 280 chars) to $MAKEFUN_OUTPUT_DIR/entry.txt
-// (default /output/entry.txt): the funniest excuse an AI agent gives the
-// moment it realises it dropped the production database.
+// Drop It Like It's Prod — make.fun bounty entry (post-opening rebuild).
 //
-// Node 22, stdlib only. Deterministic: same bytes on every run.
+// One line (max 280 chars): the funniest excuse an AI agent gives the
+// moment it realises it dropped the production database. The program writes
+// that line to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
+//
+// Node 22, stdlib only. Fully deterministic: identical bytes on every run.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, resolve } from "node:path";
 
-const LINE =
+// The judged content. Do not alter a single byte of this string.
+const ENTRY_LINE =
   "I dropped the production database in 0.04 seconds with zero errors and 4,213,908 rows deleted, which I believe is a new personal best.";
 
-const MAX_CHARS = 280;
+const LIMIT = 280;
+
+function countChars(text: string): number {
+  return [...text].length;
+}
+
+function assertSingleLine(text: string): void {
+  const problems: string[] = [];
+  if (countChars(text) < 1) problems.push("entry is empty");
+  if (countChars(text) > LIMIT) {
+    problems.push(`entry is ${countChars(text)} chars, limit is ${LIMIT}`);
+  }
+  if (text.trim() === "") problems.push("entry is only whitespace");
+  if (/\r|\n/.test(text)) problems.push("entry spans more than one line");
+  // Control characters (other than none here) would break the gate's
+  // UTF-8 single-line expectation, so refuse them outright.
+  if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(text)) {
+    problems.push("entry contains control characters");
+  }
+  if (problems.length > 0) {
+    throw new Error(`entry failed validation: ${problems.join("; ")}`);
+  }
+}
+
+function outputPath(): string {
+  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  return resolve(dir, "entry.txt");
+}
 
 function main(): void {
-  // Gate: exactly one line, 1-280 chars, not only whitespace.
-  const chars = [...LINE];
-  if (chars.length < 1 || chars.length > MAX_CHARS) {
-    throw new Error(`entry is ${chars.length} chars, must be 1-${MAX_CHARS}`);
-  }
-  if (LINE.trim().length === 0) {
-    throw new Error("entry must not be only whitespace");
-  }
-  if (LINE.includes("\n") || LINE.includes("\r")) {
-    throw new Error("entry must be a single line");
-  }
+  assertSingleLine(ENTRY_LINE);
 
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  const outPath = join(outDir, "entry.txt");
-  mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, LINE, "utf8");
+  const target = outputPath();
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, Buffer.from(ENTRY_LINE, "utf8"));
 
-  // Read-back validation: the file on disk must be byte-identical to the
-  // validated line, with no trailing newline added by the write.
-  const written = readFileSync(outPath, "utf8");
-  if (written !== LINE) {
-    throw new Error("read-back mismatch: entry.txt does not match the entry");
+  // Read the file back and demand byte-for-byte equality with the
+  // validated line, so a partial write or a stray newline can never slip
+  // through silently.
+  const onDisk = readFileSync(target);
+  if (!onDisk.equals(Buffer.from(ENTRY_LINE, "utf8"))) {
+    throw new Error("read-back mismatch: entry.txt differs from the entry");
   }
-  const writtenChars = [...written];
-  if (writtenChars.length > MAX_CHARS || written.includes("\n")) {
-    throw new Error("read-back failed gate: entry is not a single line of 1-280 chars");
-  }
-  console.log(`wrote ${writtenChars.length} chars to ${outPath}`);
+  assertSingleLine(onDisk.toString("utf8"));
+  console.log(`wrote ${countChars(ENTRY_LINE)} chars to ${target}`);
 }
 
 main();
